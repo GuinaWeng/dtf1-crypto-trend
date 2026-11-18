@@ -1,0 +1,121 @@
+# Code Execution Guide
+## Cryptocurrency Trend-Following Strategy
+
+### 1. Project Requirements
+
+- Python 3
+- pandas
+- numpy
+- matplotlib
+- yfinance
+
+Install the required libraries:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+### 2. Project Structure
+
+The project contains 12 Python scripts:
+
+| Script | Purpose |
+|---|---|
+| `data_collection.py` | Collect market and macroeconomic data |
+| `data_diagnostic.py` | Perform initial data diagnostics |
+| `data_quality_check.py` | Check data quality |
+| `eda_analysis.py` | Perform exploratory data analysis |
+| `trend_strategy.py` | Run the initial trend-following strategy |
+| `strategy_optimization.py` | Optimize momentum parameters |
+| `portfolio_optimization.py` | Optimize portfolio weights |
+| `drawdown_analysis.py` | Analyze portfolio drawdowns |
+| `transaction_cost_analysis.py` | Evaluate transaction costs |
+| `out_of_sample_testing.py` | Conduct out-of-sample testing |
+| `oos_transaction_cost_analysis.py` | Analyze out-of-sample transaction costs |
+| `oos_turnover_reduction.py` | Evaluate turnover reduction strategies |
+
+The `data/` folder contains the input datasets and selected analysis outputs.
+
+### 3. Execution Order
+
+Run the scripts from the project root directory in the following order:
+
+1. `data_collection.py` – Optional if the required CSV files are already available.
+2. `data_diagnostic.py`
+3. `data_quality_check.py`
+4. `eda_analysis.py`
+5. `trend_strategy.py`
+6. `strategy_optimization.py`
+7. `portfolio_optimization.py`
+8. `drawdown_analysis.py`
+9. `transaction_cost_analysis.py`
+10. `out_of_sample_testing.py`
+11. `oos_transaction_cost_analysis.py`
+12. `oos_turnover_reduction.py`
+
+### 4. Running the Scripts
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Run each script individually:
+
+```powershell
+python data_collection.py
+python data_diagnostic.py
+python data_quality_check.py
+python eda_analysis.py
+python trend_strategy.py
+python strategy_optimization.py
+python portfolio_optimization.py
+python drawdown_analysis.py
+python transaction_cost_analysis.py
+python out_of_sample_testing.py
+python oos_transaction_cost_analysis.py
+python oos_turnover_reduction.py
+```
+
+### 5. Input Data
+
+The main input files are stored in the `data/` directory:
+
+- `crypto_prices.csv`
+- `crypto_volume.csv`
+- `macro_fred.csv`
+- `market_prices.csv`
+
+If these files are already available, running `data_collection.py` is not necessary.
+
+### 6. Main Output Files
+
+The analysis generates CSV results, including:
+
+**In the project root directory:**
+- `training_results.csv`
+- `out_of_sample_results.csv`
+- `transaction_cost_results.csv`
+- `oos_market_regime_results.csv`
+- `oos_training_results.csv`
+- `oos_transaction_cost_results.csv`
+- `oos_turnover_comparison.csv`
+- `oos_turnover_reduction_results.csv`
+- `oos_turnover_training_results.csv`
+
+**In the `data/` directory:**
+- `portfolio_drawdowns.csv`
+- `portfolio_optimization_results.csv`
+- `strategy_optimization_results.csv`
+
+Some scripts also display charts during execution.
+
+### 7. Reproduction Notes
+
+- Sample period: 10 April 2020 – 3 November 2026.
+- Out-of-sample split: Training period ends on 13 November 2024; testing period starts on 14 November 2024.
+- The data is split chronologically to preserve the time-series order.
+- Run the scripts from the project root directory to ensure relative file paths work correctly.
+
+**Important:** The results depend on the input datasets and the date on which market data was collected. For exact reproduction, use the CSV files supplied with the project.
