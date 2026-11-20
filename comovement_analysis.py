@@ -219,14 +219,21 @@ print(portfolio_corr.round(3))
 # ==================================================
 
 split_position = int(
-    len(crypto_prices) * 0.70
+    len(combined_prices) * 0.70
 )
 
-split_date = crypto_prices.index[split_position]
+split_date = combined_prices.index[split_position]
 
+# Use observations strictly after the split date.
 oos_returns = combined_returns.loc[
-    combined_returns.index >= split_date
+    combined_returns.index > split_date
 ]
+
+print("\nOUT-OF-SAMPLE PERIOD")
+print("Split date:", split_date)
+print("Start:", oos_returns.index.min())
+print("End:", oos_returns.index.max())
+print("Observations:", len(oos_returns))
 
 if len(oos_returns) > 1:
 
@@ -350,7 +357,7 @@ plt.axhline(
 )
 
 plt.title(
-    f"{ROLLING_WINDOW}-Day Rolling Correlation: "
+    f"{ROLLING_WINDOW}-Observation Rolling Correlation: "
     "Crypto Equal Weight vs Traditional Markets"
 )
 
