@@ -26,8 +26,8 @@ INPUT_FILE = DATA_DIR / "btc_validation.csv"
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL_NAME = "qwen2.5:3b"
 
-SAMPLE_SIZE = 100
-
+#SAMPLE_SIZE = 100
+SAMPLE_SIZE = None
 LABELS = ["Bullish", "Neutral", "Bearish"]
 
 FEATURES = [
@@ -45,14 +45,22 @@ FEATURES = [
 # =====================================
 
 validation = pd.read_csv(INPUT_FILE)
-
+'''
 # Sample 100 observations in chronological order
 # Random sampling with fixed seed ensures reproducibility
 sample = validation.sample(
     n=min(SAMPLE_SIZE, len(validation)),
     random_state=42
 ).sort_values("date").reset_index(drop=True)
+'''
+# Use the complete validation dataset
+sample = validation.sort_values("date").reset_index(drop=True)
 
+assert len(sample) == 527, (
+    f"Expected 527 validation observations, got {len(sample)}"
+)
+
+print("Full validation sample size:", len(sample))
 print("Validation sample size:", len(sample))
 
 # =====================================
@@ -308,7 +316,8 @@ if len(valid) > 0:
 # =====================================
 
 #OUTPUT_FILE = OUTPUT_DIR / "qwen_validation_100.csv"
-OUTPUT_FILE = OUTPUT_DIR / "qwen_validation_100_optimized.csv"
+#OUTPUT_FILE = OUTPUT_DIR / "qwen_validation_100_optimized.csv"
+OUTPUT_FILE = OUTPUT_DIR / "qwen_validation_527_optimized.csv"
 sample.to_csv(
     OUTPUT_FILE,
     index=False
