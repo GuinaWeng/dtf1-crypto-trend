@@ -1,0 +1,11 @@
+Metric,Value
+Total Observations,527.0
+Valid Predictions,527.0
+Invalid Predictions,0.0
+Prediction Coverage,1.0
+Accuracy,0.21821631878557876
+Balanced Accuracy,0.31705321798747793
+Macro Precision,0.268802381365239
+Macro Recall,0.317053217987478
+Macro F1,0.1822244922904989
+Weighted F1,0.19177800720344917

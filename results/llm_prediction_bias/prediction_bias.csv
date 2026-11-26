@@ -1,0 +1,7 @@
+Prompt,Class,Actual_Percentage,Predicted_Percentage,Prediction_Bias_pp
+Prompt A,Bullish,49.72,2.47,-47.25
+Prompt A,Neutral,12.71,97.34,84.63
+Prompt A,Bearish,37.57,0.19,-37.38
+Prompt B,Bullish,49.72,32.26,-17.46
+Prompt B,Neutral,12.71,67.17,54.46
+Prompt B,Bearish,37.57,0.57,-37.0

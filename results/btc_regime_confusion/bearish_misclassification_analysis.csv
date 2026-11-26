@@ -1,0 +1,13 @@
+Market_Regime,Prompt,Predicted_Class,Count,Percentage,Actual_Bearish_Support
+Up,Prompt A,Bullish,2,2.083333333333333,96
+Up,Prompt A,Neutral,94,97.91666666666666,96
+Up,Prompt A,Bearish,0,0.0,96
+Up,Prompt B,Bullish,45,46.875,96
+Up,Prompt B,Neutral,51,53.125,96
+Up,Prompt B,Bearish,0,0.0,96
+Down,Prompt A,Bullish,1,0.9803921568627451,102
+Down,Prompt A,Neutral,101,99.01960784313727,102
+Down,Prompt A,Bearish,0,0.0,102
+Down,Prompt B,Bullish,29,28.431372549019606,102
+Down,Prompt B,Neutral,73,71.56862745098039,102
+Down,Prompt B,Bearish,0,0.0,102

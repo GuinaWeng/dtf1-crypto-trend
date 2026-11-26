@@ -1,0 +1,19 @@
+Strategy,Rebalancing,Transaction Cost,Annualized Turnover
+Equal Weight,Daily,0.0,65.53228411525
+Equal Weight,Daily,0.001,65.53228411525
+Equal Weight,Daily,0.002,65.53228411525
+Equal Weight,Weekly,0.0,19.667678905838866
+Equal Weight,Weekly,0.001,19.667678905838866
+Equal Weight,Weekly,0.002,19.667678905838866
+Equal Weight,Monthly,0.0,8.221103953444908
+Equal Weight,Monthly,0.001,8.221103953444908
+Equal Weight,Monthly,0.002,8.221103953444908
+Inverse Volatility,Daily,0.0,66.98136196918757
+Inverse Volatility,Daily,0.001,66.98136196918757
+Inverse Volatility,Daily,0.002,66.98136196918757
+Inverse Volatility,Weekly,0.0,19.963711516984223
+Inverse Volatility,Weekly,0.001,19.963711516984223
+Inverse Volatility,Weekly,0.002,19.963711516984223
+Inverse Volatility,Monthly,0.0,8.218948012123285
+Inverse Volatility,Monthly,0.001,8.218948012123285
+Inverse Volatility,Monthly,0.002,8.218948012123285

@@ -1,0 +1,39 @@
+=== crypto_prices  (3594 rows x 10 cols) ===
+ADA-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+BNB-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+BTC-USD            2017-01-01 -> 2026-11-03  missing: 0.0%
+DOGE-USD           2017-11-09 -> 2026-11-03  missing: 8.7%
+ETH-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+LINK-USD           2017-11-09 -> 2026-11-03  missing: 8.7%
+LTC-USD            2017-01-01 -> 2026-11-03  missing: 0.0%
+SOL-USD            2020-04-10 -> 2026-11-03  missing: 33.2%
+TRX-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+XRP-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+
+=== crypto_volume  (3594 rows x 10 cols) ===
+ADA-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+BNB-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+BTC-USD            2017-01-01 -> 2026-11-03  missing: 0.0%
+DOGE-USD           2017-11-09 -> 2026-11-03  missing: 8.7%
+ETH-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+LINK-USD           2017-11-09 -> 2026-11-03  missing: 8.7%
+LTC-USD            2017-01-01 -> 2026-11-03  missing: 0.0%
+SOL-USD            2020-04-10 -> 2026-11-03  missing: 33.2%
+TRX-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+XRP-USD            2017-11-09 -> 2026-11-03  missing: 8.7%
+
+=== market_prices  (2479 rows x 7 cols) ===
+OIL_WTI            2017-01-03 -> 2026-11-03  missing: 0.0%
+US_DOLLAR_IDX      2017-01-03 -> 2026-11-03  missing: 0.0%
+GOLD               2017-01-03 -> 2026-11-03  missing: 0.0%
+TECH_ETF           2017-01-03 -> 2026-11-03  missing: 0.0%
+SP500              2017-01-03 -> 2026-11-03  missing: 0.0%
+NASDAQ             2017-01-03 -> 2026-11-03  missing: 0.0%
+VIX                2017-01-03 -> 2026-11-03  missing: 0.0%
+
+=== macro_fred  (2599 rows x 5 cols) ===
+REAL_GDP           2017-01-01 -> 2026-07-01  missing: 98.5%
+CPI                2017-01-01 -> 2026-09-01  missing: 95.5%
+FED_FUNDS_RATE     2017-01-01 -> 2026-10-01  missing: 95.5%
+UNEMPLOYMENT       2017-01-01 -> 2026-09-01  missing: 95.5%
+US10Y_YIELD        2017-01-03 -> 2026-10-30  missing: 5.4%

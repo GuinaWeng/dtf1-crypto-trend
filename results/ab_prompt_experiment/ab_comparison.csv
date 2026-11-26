@@ -1,0 +1,3 @@
+,Valid predictions,Invalid predictions,Accuracy,Macro F1,Balanced Accuracy,Elapsed time (seconds)
+Prompt A - Baseline,527,0,0.1347248576850095,0.09053291536050156,0.32731381261630776,0.0
+Prompt B - Optimized,527,0,0.2314990512333966,0.1901263892554471,0.32554783335232235,3729.2332742214203

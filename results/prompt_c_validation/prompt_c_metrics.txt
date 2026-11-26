@@ -1,0 +1,43 @@
+PROMPT C PERFORMANCE
+=================================================================
+
+Model: qwen2.5:3b
+Validation observations: 527
+Valid predictions: 527
+Invalid predictions: 0
+
+Generation options:
+{
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 20
+}
+
+Valid predictions: 527
+Invalid predictions: 0
+Accuracy: 0.2865
+Macro F1: 0.2203
+Balanced Accuracy: 0.3258
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     Bullish       0.67      0.01      0.02       262
+     Neutral       0.13      0.33      0.19        67
+     Bearish       0.35      0.64      0.46       198
+
+    accuracy                           0.29       527
+   macro avg       0.38      0.33      0.22       527
+weighted avg       0.48      0.29      0.20       527
+
+Confusion Matrix:
+                Predicted_Bullish  Predicted_Neutral  Predicted_Bearish
+Actual_Bullish                  2                 74                186
+Actual_Neutral                  0                 22                 45
+Actual_Bearish                  1                 70                127
+
+Prediction Distribution:
+         Actual_Percentage  Prompt_C_Percentage  Difference_pp
+Bullish              49.72                 0.57         -49.15
+Neutral              12.71                31.50          18.79
+Bearish              37.57                67.93          30.36
