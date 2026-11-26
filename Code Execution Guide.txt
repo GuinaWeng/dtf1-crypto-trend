@@ -1,121 +1,306 @@
-# Code Execution Guide
-## Cryptocurrency Trend-Following Strategy
 
-### 1. Project Requirements
+# DTF1 Crypto Trend — Execution Order
 
-- Python 3
-- pandas
-- numpy
-- matplotlib
-- yfinance
+## 1. Project Overview
 
-Install the required libraries:
+This document describes the execution order, dependencies and research workflow for the 40 Python scripts in the DTF1 Crypto Trend project.
 
-```powershell
-python -m pip install -r requirements.txt
-```
+The scripts do not form one single linear pipeline. They are organized into independent research branches.
 
-### 2. Project Structure
+Recommended workflow:
 
-The project contains 12 Python scripts:
+1. Data preparation
+2. Baseline model training
+3. Qwen experiments
+4. Prediction evaluation
+5. Portfolio backtesting
+6. Robustness and supplementary analysis
+7. Final out-of-sample testing
+
+---
+
+## 2. Phase 1 — Data Preparation
+
+| Order | Script | Purpose |
+|---|---|---|
+| 1 | `data_collection.py` | Collect cryptocurrency and macroeconomic data |
+| 2 | `check_data.py` | Basic data inspection |
+| 3 | `data_diagnostic.py` | Data diagnostics |
+| 4 | `data_quality_check.py` | Data quality checks |
+| 5 | `eda_analysis.py` | Exploratory data analysis |
+| 6 | `prepare_llm_data.py` | Generate BTC features |
+| 7 | `create_temporal_split.py` | Generate chronological datasets |
+
+Main outputs:
+
+- `data/crypto_prices.csv`
+- `results/btc_llm_features.csv`
+- `results/temporal_split/btc_train.csv`
+- `results/temporal_split/btc_validation.csv`
+- `results/temporal_split/btc_test.csv`
+
+Scripts 2–5 are quality-control and exploratory scripts. They can run independently after data collection.
+
+Scripts 6 and 7 form the main data-preparation dependency chain.
+
+### Recorded Dataset Split
+
+| Dataset | Rows | Date range |
+|---|---:|---|
+| Train | 2,482 | 2017-01-31 to 2023-11-17 |
+| Validation | 527 | 2023-11-25 to 2025-05-04 |
+| Test | 534 | 2025-05-12 to 2026-10-27 |
+
+The split is chronological and uses a 7-day embargo.
+
+---
+
+## 3. Phase 2 — Baseline Models
+
+| Script | Purpose | Input |
+|---|---|---|
+| `train_baseline_models.py` | Train traditional baseline models | `btc_train.csv`, `btc_validation.csv` |
+
+Outputs:
+
+- `baseline_validation_metrics.csv`
+- `baseline_validation_predictions.csv`
+
+### Separate Historical Diagnostic Branch
+
+1. `llm_backtest.py`
+   - Reads `btc_llm_features.csv`.
+   - Generates `btc_llm_backtest.csv`.
+
+2. `evaluate_baselines.py`
+   - Reads `btc_llm_backtest.csv`.
+   - Evaluates historical baseline performance.
+
+Note: `evaluate_baselines.py` is not a direct downstream dependency of `train_baseline_models.py`.
+
+---
+
+## 4. Phase 3 — Qwen Experiments
+
+| Order | Script | Purpose |
+|---|---|---|
+| 1 | `test_qwen_api.py` | Check Ollama API and model availability |
+| 2 | `qwen_validation.py` | Run Qwen validation |
+| 3 | `qwen_ab_prompt_experiment.py` | Run Prompt A/B experiments |
+| 4 | `qwen_prompt_c_validation.py` | Run Prompt C validation |
+| Optional | `qwen_validation_reversal.py` | Historical reversal experiment |
+
+Main input:
+
+`results/temporal_split/btc_validation.csv`
+
+The Prompt A/B and Prompt C experiments are independent after the API check.
+
+All required Prompt A/B/C outputs must exist before running the revised multi-prompt portfolio backtest.
+
+The reversal experiment belongs to an older 100-row cohort and is not part of the main 527-row workflow.
+
+---
+
+## 5. Phase 4 — Model Evaluation
+
+### Main Validation Evaluation
+
+| Script | Purpose | Dependency |
+|---|---|---|
+| `qwen_prediction_evaluation.py` | Classification metrics and confusion matrix | `qwen_validation.py` |
+| `btc_market_regime_analysis.py` | Performance by market regime | A/B combined predictions |
+| `btc_market_regime_robustness.py` | Market-regime robustness | Regime analysis |
+| `btc_regime_confusion_analysis.py` | Confusion analysis by market regime | Monthly market metrics and A/B predictions |
+| `llm_prediction_bias_analysis.py` | Prediction bias analysis | A/B combined predictions |
+| `llm_temporal_bias_analysis.py` | Temporal bias analysis | A/B combined predictions |
+
+### Legacy 100-Row Comparison Branch
+
+These scripts use older 100-row prediction artifacts:
+
+- `compare_all_models.py`
+- `compare_qwen_baselines.py`
+- `analyze_bearish_errors.py`
+- `analyze_feature_distributions.py`
+- `analyze_trend_features.py`
+
+Important:
+
+Do not mix the 100-row cohort with the 527-row validation cohort without checking date and row alignment.
+
+`compare_all_models.py` also expects legacy files such as `qwen_validation_100.csv`.
+
+---
+
+## 6. Phase 5 — Qwen Portfolio Backtesting
+
+### Main LLM Portfolio Workflow
+
+`llm_portfolio_strategy.py`
+
+Inputs:
+
+- `crypto_prices.csv`
+- Prompt A predictions
+- Prompt B predictions
+- Prompt C predictions
+
+This is the main Qwen portfolio backtesting script.
+
+The revised version reviewed in this project uses the 527-row validation period.
+
+It produces daily portfolio returns and prompt-specific signal files.
+
+The results are validation-period results, not final held-out test results.
+
+### Independent Portfolio Analysis
 
 | Script | Purpose |
 |---|---|
-| `data_collection.py` | Collect market and macroeconomic data |
-| `data_diagnostic.py` | Perform initial data diagnostics |
-| `data_quality_check.py` | Check data quality |
-| `eda_analysis.py` | Perform exploratory data analysis |
-| `trend_strategy.py` | Run the initial trend-following strategy |
-| `strategy_optimization.py` | Optimize momentum parameters |
-| `portfolio_optimization.py` | Optimize portfolio weights |
-| `drawdown_analysis.py` | Analyze portfolio drawdowns |
-| `transaction_cost_analysis.py` | Evaluate transaction costs |
-| `out_of_sample_testing.py` | Conduct out-of-sample testing |
-| `oos_transaction_cost_analysis.py` | Analyze out-of-sample transaction costs |
-| `oos_turnover_reduction.py` | Evaluate turnover reduction strategies |
+| `benchmark_analysis.py` | Portfolio benchmark comparison |
+| `transaction_cost_analysis.py` | Transaction-cost analysis |
+| `oos_transaction_cost_analysis.py` | Out-of-sample transaction-cost experiment |
+| `oos_turnover_reduction.py` | Turnover-reduction strategy |
+| `out_of_sample_analysis.py` | Out-of-sample portfolio analysis |
+| `out_of_sample_testing.py` | Additional out-of-sample testing |
+| `drawdown_analysis.py` | Drawdown analysis |
+| `trend_strategy.py` | Trend-following strategy |
+| `portfolio_optimization.py` | Portfolio allocation analysis |
+| `comovement_analysis.py` | Asset co-movement analysis |
 
-The `data/` folder contains the input datasets and selected analysis outputs.
+These scripts are mostly independent after the relevant price data is available.
 
-### 3. Execution Order
+Their 70/30 splits should not be confused with the project's dedicated `btc_test.csv`.
 
-Run the scripts from the project root directory in the following order:
+---
 
-1. `data_collection.py` – Optional if the required CSV files are already available.
-2. `data_diagnostic.py`
-3. `data_quality_check.py`
-4. `eda_analysis.py`
-5. `trend_strategy.py`
-6. `strategy_optimization.py`
-7. `portfolio_optimization.py`
-8. `drawdown_analysis.py`
-9. `transaction_cost_analysis.py`
-10. `out_of_sample_testing.py`
-11. `oos_transaction_cost_analysis.py`
-12. `oos_turnover_reduction.py`
+## 7. Phase 6 — Robustness and Supplementary Analysis
 
-### 4. Running the Scripts
+| Script | Purpose | Important Note |
+|---|---|---|
+| `robustness_analysis.py` | Test strategy robustness | Full-sample parameter selection may cause in-sample bias |
+| `strategy_optimization.py` | Optimize strategy parameters | Exploratory full-sample optimization |
 
-Activate the virtual environment:
+Do not use full-sample optimization results as independent out-of-sample evidence.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
+---
 
-Run each script individually:
+## 8. Latest BTC Forecast
 
-```powershell
-python data_collection.py
-python data_diagnostic.py
-python data_quality_check.py
-python eda_analysis.py
-python trend_strategy.py
-python strategy_optimization.py
-python portfolio_optimization.py
-python drawdown_analysis.py
-python transaction_cost_analysis.py
-python out_of_sample_testing.py
-python oos_transaction_cost_analysis.py
-python oos_turnover_reduction.py
-```
+`llm_trend_analysis.py`
 
-### 5. Input Data
+Purpose:
 
-The main input files are stored in the `data/` directory:
+- Reads `btc_llm_features.csv`.
+- Selects the latest available feature row.
+- Generates one latest-date Qwen prediction.
+- Produces `btc_qwen_prediction.csv`.
 
-- `crypto_prices.csv`
-- `crypto_volume.csv`
-- `macro_fred.csv`
-- `market_prices.csv`
+This is a single-date forecast, not a historical test-set evaluation.
 
-If these files are already available, running `data_collection.py` is not necessary.
+---
 
-### 6. Main Output Files
+## 9. Final Test Protocol
 
-The analysis generates CSV results, including:
+The project currently has a 534-row `btc_test.csv`.
 
-**In the project root directory:**
-- `training_results.csv`
-- `out_of_sample_results.csv`
-- `transaction_cost_results.csv`
-- `oos_market_regime_results.csv`
-- `oos_training_results.csv`
-- `oos_transaction_cost_results.csv`
-- `oos_turnover_comparison.csv`
-- `oos_turnover_reduction_results.csv`
-- `oos_turnover_training_results.csv`
+The reviewed code search did not find an existing script that systematically evaluates the complete test dataset.
 
-**In the `data/` directory:**
-- `portfolio_drawdowns.csv`
-- `portfolio_optimization_results.csv`
-- `strategy_optimization_results.csv`
+Recommended procedure:
 
-Some scripts also display charts during execution.
+1. Finish model and prompt selection using training and validation data.
+2. Freeze the model version and generation settings.
+3. Freeze the feature set and prediction mapping.
+4. Freeze the portfolio exposure and transaction-cost assumptions.
+5. Implement a dedicated final-test evaluation workflow.
+6. Run the frozen model on `btc_test.csv`.
+7. Use future returns and labels only for evaluation, never as model inputs.
+8. Report final classification and portfolio metrics separately.
+9. Do not tune parameters using test results.
 
-### 7. Reproduction Notes
+The code search does not prove that the test set was never manually inspected. It establishes only that no full test-set evaluation was found in the reviewed scripts.
 
-- Sample period: 10 April 2020 – 3 November 2026.
-- Out-of-sample split: Training period ends on 13 November 2024; testing period starts on 14 November 2024.
-- The data is split chronologically to preserve the time-series order.
-- Run the scripts from the project root directory to ensure relative file paths work correctly.
+---
 
-**Important:** The results depend on the input datasets and the date on which market data was collected. For exact reproduction, use the CSV files supplied with the project.
+## 10. Important Research Rules
+
+- The 527-row Prompt A/B/C results are validation results.
+- The 534-row `btc_test.csv` is the intended final held-out test set.
+- Older 100-row experiments are a separate cohort.
+- `llm_backtest.py` is a historical diagnostic workflow.
+- `llm_trend_analysis.py` is a single-date forecast.
+- Independent 70/30 OOS scripts do not automatically evaluate `btc_test.csv`.
+- Full-sample optimization should be described as exploratory unless a proper independent evaluation is performed.
+- Classification performance and portfolio performance are different research objectives.
+- Do not claim Qwen outperforms buy-and-hold unless comparable results support the claim.
+
+---
+
+## 11. Complete Inventory — 40 Python Scripts
+
+| # | Script |
+|---:|---|
+| 1 | `analyze_bearish_errors.py` |
+| 2 | `analyze_feature_distributions.py` |
+| 3 | `analyze_trend_features.py` |
+| 4 | `benchmark_analysis.py` |
+| 5 | `btc_market_regime_analysis.py` |
+| 6 | `btc_market_regime_robustness.py` |
+| 7 | `btc_regime_confusion_analysis.py` |
+| 8 | `check_data.py` |
+| 9 | `comovement_analysis.py` |
+| 10 | `compare_all_models.py` |
+| 11 | `compare_qwen_baselines.py` |
+| 12 | `create_temporal_split.py` |
+| 13 | `data_collection.py` |
+| 14 | `data_diagnostic.py` |
+| 15 | `data_quality_check.py` |
+| 16 | `drawdown_analysis.py` |
+| 17 | `eda_analysis.py` |
+| 18 | `evaluate_baselines.py` |
+| 19 | `llm_backtest.py` |
+| 20 | `llm_portfolio_strategy.py` |
+| 21 | `llm_prediction_bias_analysis.py` |
+| 22 | `llm_temporal_bias_analysis.py` |
+| 23 | `llm_trend_analysis.py` |
+| 24 | `oos_transaction_cost_analysis.py` |
+| 25 | `oos_turnover_reduction.py` |
+| 26 | `out_of_sample_analysis.py` |
+| 27 | `out_of_sample_testing.py` |
+| 28 | `portfolio_optimization.py` |
+| 29 | `prepare_llm_data.py` |
+| 30 | `qwen_ab_prompt_experiment.py` |
+| 31 | `qwen_prediction_evaluation.py` |
+| 32 | `qwen_prompt_c_validation.py` |
+| 33 | `qwen_validation.py` |
+| 34 | `qwen_validation_reversal.py` |
+| 35 | `robustness_analysis.py` |
+| 36 | `strategy_optimization.py` |
+| 37 | `test_qwen_api.py` |
+| 38 | `train_baseline_models.py` |
+| 39 | `transaction_cost_analysis.py` |
+| 40 | `trend_strategy.py` |
+
+---
+
+## 12. Execution Checklist
+
+- [ ] Confirm raw data files are available.
+- [ ] Run data quality checks.
+- [ ] Generate BTC LLM features.
+- [ ] Generate chronological train/validation/test splits.
+- [ ] Train traditional baseline models.
+- [ ] Verify Ollama and Qwen API.
+- [ ] Run Qwen validation and Prompt A/B/C experiments.
+- [ ] Evaluate classification results.
+- [ ] Run market-regime and bias analyses.
+- [ ] Run the revised Qwen portfolio backtest.
+- [ ] Run benchmark and transaction-cost analyses.
+- [ ] Complete supplementary robustness analyses.
+- [ ] Freeze model and strategy settings.
+- [ ] Run the dedicated final evaluation on `btc_test.csv`.
+
+---
+
+**Maintenance:** Update this document whenever script dependencies, data paths, split logic, model settings or experiment outputs change.
