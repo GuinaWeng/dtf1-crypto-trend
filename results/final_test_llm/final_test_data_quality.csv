@@ -1,0 +1,15 @@
+Item,Value
+Test start,2025-05-12
+Test end,2026-10-27
+Test observations,534
+Initial signal date,2020-05-10
+Simulation start,2020-05-11
+Asset universe,"ADA, BNB, BTC, DOGE, ETH, LINK, LTC, SOL, TRX, XRP"
+Asset count,10
+Missing test prices,0
+Missing simulation prices,0
+Momentum lookback,30
+Volatility lookback,30
+Transaction cost,0.001
+Turnover buffer,0.15
+Annualization days,365

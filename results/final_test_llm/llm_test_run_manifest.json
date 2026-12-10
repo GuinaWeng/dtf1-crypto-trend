@@ -1,0 +1,27 @@
+{
+  "model": "qwen2.5:3b",
+  "generation_options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 20
+  },
+  "test_input": "results/temporal_split/btc_test.csv",
+  "test_input_sha256": "8e3f48c5db2584ea381951cc9ed9f772640f074ed9d30b13e3631d2447bc67b8",
+  "test_rows": 534,
+  "test_start": "2025-05-12",
+  "test_end": "2026-10-27",
+  "features_sent_to_model": [
+    "price",
+    "daily_return",
+    "return_7d",
+    "return_30d",
+    "volatility_30d",
+    "sma_ratio",
+    "rsi_14"
+  ],
+  "target_columns_excluded_from_prompt": [
+    "actual_trend",
+    "future_7d_return"
+  ],
+  "run_started_utc": "2026-12-05T13:37:05.379232+00:00"
+}
